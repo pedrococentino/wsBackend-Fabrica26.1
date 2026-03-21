@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes do Pokemon{% endblock %}
+
+{% block content %}
+<h1>Detalhes do Pokemon</h1>
+
+<ul>
+    <li><strong>Nome:</strong> {{  pokemon.nome }}</li>
+    <li><strong>Tipos:</strong> {{ pokemon.tipos }}</li>
+    <li><strong>Habilidades:</strong> {{ pokemon.habilidades }}</li>
+    <li><strong>BaseStats:</strong> {{ pokemon.basestats }}</li>
+</ul>
+
+<a href="{% url 'list' %}">Voltar</a>
+<a href="{% url 'delete' pokemon.pk %}">Excluir</a>
+{% endblock %}

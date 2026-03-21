@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Pokemon{% endblock %}
+
+{% block content %}
+<h1>Pokemon cadastrados:</h1>
+
+{% if pokemon %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Habilidades</th>
+                <th>BaseStats</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pokemon in pokemon %}
+            <tr>
+                <td>{{ pokemon.nome }}</td>
+                <td>{{ pokemon.tipos }}</td>
+                <td>{{ pokemon.habilidades }}</td>
+                <td>{{ pokemon.basestats }}</td>
+                <td>
+                    <a href="{% url 'detail' pokemon.pk %}">Ver</a>
+                    <a href="{% url 'delete' pokemon.pk %}">Excluir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Nenhum Pokemon cadastrado.</p>
+{% endif %}
+<a href="{% url 'form' %}" >+ Novo Pokemon</a>
+{% endblock %} 
