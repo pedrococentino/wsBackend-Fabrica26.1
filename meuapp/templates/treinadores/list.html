@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Treinadores{% endblock %}
+
+{% block content %}
+<h1>Treinadores cadastrados:</h1>
+
+{% if treinadores %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Idade</th>
+                <th>Pokemon</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for treinador in treinadores %}
+            <tr>
+                <td>{{ treinador.nome }}</td>
+                <td>{{ treinador.idade }}</td>
+                <td>{{ treinador.pokemon }}</td>
+                <td>
+                    <a href="{% url 'detail_treinador' treinador.pk %}">Ver</a>
+                    <a href="{% url 'update_treinador' treinador.pk %}">Editar</a>
+                    <a href="{% url 'delete_treinador' treinador.pk %}">Excluir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Nenhum Treinador cadastrado.</p>
+{% endif %}
+<a href="{% url 'form_treinador' %}" >+ Novo Treinador</a>
+{% endblock %} 

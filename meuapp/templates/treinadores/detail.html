@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes do Treinador{% endblock %}
+
+{% block content %}
+<h1>Detalhes do Treinador</h1>
+
+<ul>
+    <li><strong>Nome:</strong> {{  treinador.nome }}</li>
+    <li><strong>Idade:</strong> {{ treinador.idade }}</li>
+    <li><strong>Pokemon:</strong> {{ treinador.pokemon }}</li>
+</ul>
+
+<a href="{% url 'list_treinador' %}">Voltar</a>
+<a href="{% url 'delete_treinador' treinador.pk %}">Excluir</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir treinador{% endblock %}
+
+{% block content %}
+<h1>Excluir treinador</h1>
+<p>Tem certeza que deseja excluir o treinador <strong>{{ object.treinador }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sim, excluir</button>
+    <a href="{% url 'list_treinador' %}">Cancelar</a>
+</form>
+{% endblock %}
