@@ -1,14 +1,15 @@
 {% extends 'base.html' %}
 
-{% block title %}Excluir treinador{% endblock %}
+{% block title %}Excluir Treinador{% endblock %}
 
 {% block content %}
-<h1>Excluir treinador</h1>
-<p>Tem certeza que deseja excluir o treinador <strong>{{ object.treinador }}</strong>?</p>
-
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Sim, excluir</button>
-    <a href="{% url 'list_treinador' %}">Cancelar</a>
-</form>
+<div class="alert alert-danger">
+    <h4>Excluir Treinador</h4>
+    <p>Tem certeza que deseja excluir o treinador <strong>{{ object.treinador }}</strong>?</p>
+    <form method="post" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sim, excluir</button>
+        <a href="{% url 'list_treinador' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
 {% endblock %}

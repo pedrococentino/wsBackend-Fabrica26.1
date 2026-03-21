@@ -3,14 +3,20 @@
 {% block title %}Detalhes do Treinador{% endblock %}
 
 {% block content %}
-<h1>Detalhes do Treinador</h1>
-
-<ul>
-    <li><strong>Nome:</strong> {{  treinador.nome }}</li>
-    <li><strong>Idade:</strong> {{ treinador.idade }}</li>
-    <li><strong>Pokemon:</strong> {{ treinador.pokemon }}</li>
-</ul>
-
-<a href="{% url 'list_treinador' %}">Voltar</a>
-<a href="{% url 'delete_treinador' treinador.pk %}">Excluir</a>
+<div class="card">
+  <div class="card-header bg-primary text-white">
+    Detalhes do Treinador
+  </div>
+  <div class="card-body">
+    <ul class="list-group">
+      <li class="list-group-item"><strong>Nome:</strong> {{ treinador.nome }}</li>
+      <li class="list-group-item"><strong>Idade:</strong> {{ treinador.idade }}</li>
+      <li class="list-group-item"><strong>Pokémon:</strong> {{ treinador.pokemon }}</li>
+    </ul>
+    <div class="mt-3">
+      <a href="{% url 'list_treinador' %}" class="btn btn-secondary">Voltar</a>
+      <a href="{% url 'delete_treinador' treinador.pk %}" class="btn btn-danger">Excluir</a>
+    </div>
+  </div>
+</div>
 {% endblock %}

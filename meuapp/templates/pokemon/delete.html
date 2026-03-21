@@ -1,14 +1,15 @@
 {% extends 'base.html' %}
 
-{% block title %}Excluir Pokemon{% endblock %}
+{% block title %}Excluir Pokémon{% endblock %}
 
 {% block content %}
-<h1>Excluir Pokemon</h1>
-<p>Tem certeza que deseja excluir o Pokemon <strong>{{ object.pokemon }}</strong>?</p>
-
-<form method="post">
+<div class="alert alert-danger">
+  <h4>Excluir Pokémon</h4>
+  <p>Tem certeza que deseja excluir o Pokémon <strong>{{ object }}</strong>?</p>
+  <form method="POST" class="d-inline">
     {% csrf_token %}
-    <button type="submit">Sim, excluir</button>
-    <a href="{% url 'list' %}">Cancelar</a>
-</form>
+    <button type="submit" class="btn btn-danger">Sim, excluir</button>
+    <a href="{% url 'list' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
 {% endblock %}

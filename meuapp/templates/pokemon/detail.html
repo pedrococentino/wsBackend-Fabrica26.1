@@ -1,17 +1,23 @@
 {% extends 'base.html' %}
 
-{% block title %}Detalhes do Pokemon{% endblock %}
+{% block title %}Detalhes do Pokémon{% endblock %}
 
 {% block content %}
-<h1>Detalhes do Pokemon</h1>
-
-<ul>
-    <li><strong>Nome:</strong> {{  pokemon.nome }}</li>
-    <li><strong>Tipos:</strong> {{ pokemon.tipos }}</li>
-    <li><strong>Habilidades:</strong> {{ pokemon.habilidades }}</li>
-    <li><strong>BaseStats:</strong> {{ pokemon.basestats }}</li>
-</ul>
-
-<a href="{% url 'list' %}">Voltar</a>
-<a href="{% url 'delete' pokemon.pk %}">Excluir</a>
+<div class="card">
+  <div class="card-header bg-primary text-white">
+    Detalhes do Pokémon
+  </div>
+  <div class="card-body">
+    <ul class="list-group">
+      <li class="list-group-item"><strong>Nome:</strong> {{ pokemon.nome }}</li>
+      <li class="list-group-item"><strong>Tipo:</strong> {{ pokemon.tipos }}</li>
+      <li class="list-group-item"><strong>Habilidades:</strong> {{ pokemon.habilidades }}</li>
+      <li class="list-group-item"><strong>Base Stats:</strong> {{ pokemon.basestats }}</li>
+    </ul>
+    <div class="mt-3">
+      <a href="{% url 'list' %}" class="btn btn-secondary">Voltar</a>
+      <a href="{% url 'delete' pokemon.pk %}" class="btn btn-danger">Excluir</a>
+    </div>
+  </div>
+</div>
 {% endblock %}

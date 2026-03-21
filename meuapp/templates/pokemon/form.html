@@ -1,18 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>pokemon</h1>
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Salvar</button>
-        <a href="{% url 'list_treinador' %}">Ver treinadores</a>
-        <a href="{% url 'list' %}">Ver pokemon</a>
-    </form>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Formulário de Pokémon{% endblock %}
+
+{% block content %}
+<h1>Cadastro de Pokémon</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="{% url 'list' %}" class="btn btn-secondary">Ver Pokémon</a>
+    <a href="{% url 'list_treinador' %}" class="btn btn-secondary">Ver Treinadores</a>
+</form>
+{% endblock %}

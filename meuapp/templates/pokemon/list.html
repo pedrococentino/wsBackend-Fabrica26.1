@@ -1,38 +1,40 @@
 {% extends 'base.html' %}
 
-{% block title %}Lista de Pokemon{% endblock %}
+{% block title %}Lista de Pokémon{% endblock %}
 
 {% block content %}
-<h1>Pokemon cadastrados:</h1>
+<h1>Pokémon cadastrados:</h1>
 
 {% if pokemon %}
-    <table>
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>Tipo</th>
-                <th>Habilidades</th>
-                <th>BaseStats</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for pokemon in pokemon %}
-            <tr>
-                <td>{{ pokemon.nome }}</td>
-                <td>{{ pokemon.tipos }}</td>
-                <td>{{ pokemon.habilidades }}</td>
-                <td>{{ pokemon.basestats }}</td>
-                <td>
-                    <a href="{% url 'detail' pokemon.pk %}">Ver</a>
-                    <a href="{% url 'update' pokemon.pk %}">Editar</a>
-                    <a href="{% url 'delete' pokemon.pk %}">Excluir</a>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<table class="table table-striped table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>Nome</th>
+      <th>Tipo</th>
+      <th>Habilidades</th>
+      <th>Base Stats</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for pokemon in pokemon %}
+    <tr>
+      <td>{{ pokemon.nome }}</td>
+      <td>{{ pokemon.tipos }}</td>
+      <td>{{ pokemon.habilidades }}</td>
+      <td>{{ pokemon.basestats }}</td>
+      <td>
+        <a href="{% url 'detail' pokemon.pk %}" class="btn btn-info btn-sm">Ver</a>
+        <a href="{% url 'update' pokemon.pk %}" class="btn btn-warning btn-sm">Editar</a>
+        <a href="{% url 'delete' pokemon.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
 {% else %}
-    <p>Nenhum Pokemon cadastrado.</p>
+<p class="text-center">Nenhum Pokémon cadastrado.</p>
 {% endif %}
-<a href="{% url 'form' %}" >+ Novo Pokemon</a>
-{% endblock %} 
+
+<a href="{% url 'form' %}" class="btn btn-success mt-3">+ Novo Pokémon</a>
+{% endblock %}
