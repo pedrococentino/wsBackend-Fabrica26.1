@@ -24,6 +24,7 @@
                 <td>{{ pokemon.basestats }}</td>
                 <td>
                     <a href="{% url 'detail' pokemon.pk %}">Ver</a>
+                    <a href="{% url 'update' pokemon.pk %}">Editar</a>
                     <a href="{% url 'delete' pokemon.pk %}">Excluir</a>
                 </td>
             </tr>

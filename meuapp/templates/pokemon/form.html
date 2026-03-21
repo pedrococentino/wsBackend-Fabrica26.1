@@ -10,7 +10,9 @@
     <form method="POST">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Buscar</button>
+        <button type="submit">Salvar</button>
+        <a href="{% url 'list_treinador' %}">Ver treinadores</a>
+        <a href="{% url 'list' %}">Ver pokemon</a>
     </form>
 </body>
 </html>
