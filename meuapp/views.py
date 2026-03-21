@@ -38,6 +38,31 @@ class PokemonFormView(FormView):
             return self.form_invalid(form)
         
         return super() .form_valid(form)
+    
+class PokemonUpdateView(UpdateView):
+    model = Pokemon
+    form_class = PokemonForm
+    template_name = 'pokemon/form.html'
+    success_url = reverse_lazy('list')
+
+    def form_valid(self, form):
+        nome = form.cleaned_data['nome'].strip().lower()
+        url = f'https://pokeapi.co/api/v2/pokemon/{nome}/'
+
+        response = requests.get(url)
+
+        if response.status_code == 200:
+            data = response.json()
+
+            form.instance.nome = data['name']
+            form.instance.tipos = ', '.join([t['type']['name'] for t in data['types']])
+            form.instance.habilidades = ', '.join([a['ability']['name'] for a in data['abilities']])
+            form.instance.basestats = sum([s['base_stat'] for s in data['stats']])
+
+            return super().form_valid(form)
+
+        form.add_error('nome', 'Pokemon não encontrado na API')
+        return self.form_invalid(form)
 
 class PokemonListView(ListView):
     model = Pokemon
@@ -53,3 +78,33 @@ class PokemonDeleteView(DeleteView):
     model = Pokemon
     template_name = 'pokemon/delete.html'
     success_url = reverse_lazy('list')
+
+#treinadores abaixo
+
+class TreinadorCreateView(CreateView):
+    model = Treinadores
+    form_class = TreinadorForm
+    template_name = 'treinadores/form.html'
+    success_url = reverse_lazy('list_treinador')
+
+class TreinadorUpdateView(UpdateView):
+    model = Treinadores
+    form_class = TreinadorForm
+    template_name = 'treinadores/form.html'
+    success_url = reverse_lazy('list_treinador')
+
+class TreinadorListView(ListView):
+    model = Treinadores
+    template_name = 'treinadores/list.html'
+    context_object_name = 'treinadores'
+
+class TreinadorDetailView(DetailView):
+    model = Treinadores
+    template_name = 'treinadores/detail.html'
+    context_object_name = 'treinador'
+
+class TreinadorDeleteView(DeleteView):
+    model = Treinadores
+    template_name = 'treinadores/delete.html'
+    success_url = reverse_lazy('list_treinador')
+    
